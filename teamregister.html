@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Intramurals Checker</title>
+
+<link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+<py-script src="main.py"></py-script>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+padding:40px;
+}
+
+.nav {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.nav button {
+    margin: 0 5px;
+    padding: 8px 12px;
+    background-color: #4B0082;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.nav button:hover {
+    background-color: #000080;
+}
+
+.box{
+background:white;
+width:400px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+select,button{
+width:90%;
+padding:10px;
+margin:10px;
+}
+
+img{
+width:200px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+    <div class="nav">
+        <button onclick="location.href='index.html'">Account Register</button>
+        <button onclick="location.href='teamregister.html'">Team Register</button>
+        <button onclick="location.href='teamchecker.html'">Team Checker</button>
+    </div>
+
+<div class="box">
+
+<h2>Seatwork 2 Third Quarter</h2>
+
+<p>Are you done with the online registration?</p>
+<input type="radio" name="reg" value="yes"> Yes
+<input type="radio" name="reg" value="no"> No
+
+<p>Do you have the medical clearance?</p>
+<input type="radio" name="med" value="yes"> Yes
+<input type="radio" name="med" value="no"> No
+
+<p>Grade</p>
+<select id="grade">
+<option>7</option>
+<option>8</option>
+<option>9</option>
+<option>10</option>
+<option>11</option>
+<option>12</option>
+</select>
+
+<p>Section</p>
+<select id="section">
+<option>Emerald</option>
+<option>Ruby</option>
+<option>Amorsolo</option>
+<option>Luna</option>
+<option>Jose</option>
+</select>
+
+<button onclick="handleTeamSignUp()">Sign Up</button>
+
+<h3 id="result"></h3>
+
+<img id="logo">
+
+</div>
+
+<script>
+function handleTeamSignUp() {
+    if (window.check_team) {
+        window.check_team();
+    } else {
+        document.getElementById('result').innerHTML = 'Loading... please wait.';
+    }
+}
+</script>
+
+</body>
+</html>
